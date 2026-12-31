@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy New Year 💖</title>
+  <meta name="description" content="A little New Year surprise, made just for you.">
+  <meta property="og:title" content="Happy New Year 💖">
+  <meta property="og:description" content="A little New Year surprise, made just for you.">
+  <meta name="theme-color" content="#0b0d26">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💖</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+
+  <main class="stage" id="stage">
+    <section class="view countdown-view" id="countdownView" aria-labelledby="countdownTitle">
+      <p class="eyebrow">Counting down to</p>
+      <h1 class="year" id="countdownTitle" data-year>2027</h1>
+      <p class="script">a brand-new year with you, <span data-name>my love</span></p>
+
+      <div class="countdown" role="timer" aria-label="Time left until midnight">
+        <div class="unit" id="daysUnit" hidden><span class="num" id="days">00</span><span class="label">Days</span></div>
+        <div class="unit"><span class="num" id="hours">00</span><span class="label">Hours</span></div>
+        <div class="unit"><span class="num" id="minutes">00</span><span class="label">Minutes</span></div>
+        <div class="unit"><span class="num" id="seconds">00</span><span class="label">Seconds</span></div>
+      </div>
+
+      <p class="teaser">A little surprise unlocks at midnight 💫</p>
+      <button type="button" class="link-btn" id="skipBtn">Can't wait? Open it now</button>
+    </section>
+
+    <section class="view celebrate-view" id="celebrateView" aria-labelledby="celebrateTitle" hidden>
+      <p class="script script--hero">Happy New Year</p>
+      <h1 class="year year--hero" id="celebrateTitle" data-year>2027</h1>
+      <p class="script"><span data-name>my love</span> <span class="heart" aria-hidden="true">♥</span></p>
+
+      <div class="envelope-wrap">
+        <button type="button" class="envelope" id="envelope" aria-label="Open your letter" aria-haspopup="dialog">
+          <span class="envelope__back"></span>
+          <span class="envelope__letter"></span>
+          <span class="envelope__pocket"></span>
+          <span class="envelope__flap"></span>
+          <span class="envelope__seal" aria-hidden="true">♥</span>
+        </button>
+      </div>
+      <p class="hint">Open your letter 💌</p>
+    </section>
+  </main>
+
+  <div class="final-count" id="finalCount" aria-hidden="true" hidden></div>
+  <p class="tap-hint" id="tapHint">Tap anywhere for fireworks 🎆</p>
+
+  <dialog class="letter" id="letter" aria-labelledby="letterGreeting">
+    <button type="button" class="letter__close" id="closeLetter" aria-label="Close letter">×</button>
+    <div class="letter__paper">
+      <p class="letter__greeting" id="letterGreeting">Dear Harshi,</p>
+      <div class="letter__body" id="letterBody"></div>
+      <p class="letter__signature" id="letterSignature">Forever yours ❤️</p>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

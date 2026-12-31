@@ -1,0 +1,548 @@
+:root {
+  --gold: #ffd98a;
+  --blush: #ffb3cf;
+  --pink: #ff7eb3;
+  --rose: #d63c72;
+  --violet: #b9a2ff;
+  --ink: #3b2430;
+  --paper: #fffaf3;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: #0b0d26;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  color: #fff;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Night sky gradient, fixed so it never scrolls (iOS ignores background-attachment: fixed). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(120% 70% at 50% 115%, rgba(255, 110, 170, 0.35), transparent 60%),
+    radial-gradient(90% 60% at 85% -10%, rgba(120, 90, 255, 0.25), transparent 60%),
+    linear-gradient(180deg, #05061a 0%, #0d0f33 45%, #241445 100%);
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#sky {
+  z-index: 0;
+}
+
+#fireworks {
+  z-index: 1;
+}
+
+/* ---------- Layout ---------- */
+
+.stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(24px, env(safe-area-inset-top)) 16px calc(64px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.view {
+  width: 100%;
+  max-width: 760px;
+}
+
+.view > * {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.view > :nth-child(2) { animation-delay: 0.15s; }
+.view > :nth-child(3) { animation-delay: 0.3s; }
+.view > :nth-child(4) { animation-delay: 0.45s; }
+.view > :nth-child(5) { animation-delay: 0.6s; }
+.view > :nth-child(6) { animation-delay: 0.75s; }
+
+/* ---------- Typography ---------- */
+
+.eyebrow {
+  margin: 0;
+  font-size: clamp(0.8rem, 2.6vw, 1rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.year {
+  margin: 0.05em 0 0;
+  font-size: clamp(4.5rem, 22vw, 9rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  background: linear-gradient(100deg, var(--gold) 0%, var(--blush) 35%, var(--violet) 65%, var(--gold) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(255, 150, 200, 0.45));
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both, shimmer 6s linear infinite;
+}
+
+.year--hero {
+  font-size: clamp(5.5rem, 30vw, 13rem);
+}
+
+.script {
+  margin: 0.2em 0 0;
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(1.6rem, 6.5vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #ffe6f0;
+  text-shadow: 0 2px 14px rgba(255, 105, 180, 0.5);
+}
+
+.script--hero {
+  margin: 0;
+  font-size: clamp(2.6rem, 11vw, 5rem);
+  color: #fff;
+}
+
+.heart {
+  color: var(--pink);
+}
+
+/* ---------- Countdown ---------- */
+
+.countdown-view {
+  transition: opacity 0.8s ease;
+}
+
+.stage.is-final .countdown-view {
+  opacity: 0.1;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 2.5vw, 18px);
+  margin: clamp(22px, 5vh, 40px) auto clamp(18px, 4vh, 30px);
+}
+
+.unit {
+  width: clamp(64px, 19vw, 116px);
+  padding: clamp(12px, 3vw, 18px) 6px clamp(10px, 2.5vw, 14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.num {
+  display: block;
+  font-size: clamp(2rem, 9vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.num.tick {
+  animation: tick 0.45s ease-out;
+}
+
+.label {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(0.6rem, 2.2vw, 0.75rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.teaser {
+  margin: 0;
+  font-size: clamp(0.95rem, 3.6vw, 1.1rem);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.link-btn {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.6);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.link-btn:hover {
+  color: #fff;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+.final-count {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  font-size: clamp(9rem, 45vw, 20rem);
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 0 30px rgba(255, 170, 220, 0.9), 0 0 80px rgba(255, 110, 180, 0.6);
+  pointer-events: none;
+}
+
+.final-count.pop {
+  animation: pop 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ---------- Envelope ---------- */
+
+.envelope-wrap {
+  margin: clamp(30px, 6vh, 52px) auto 0;
+}
+
+.envelope {
+  position: relative;
+  display: block;
+  width: 220px;
+  height: 144px;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 700px;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.4));
+  animation: float 3.2s ease-in-out infinite;
+}
+
+.envelope.is-open {
+  animation-play-state: paused;
+}
+
+.envelope > span {
+  position: absolute;
+}
+
+.envelope__back {
+  inset: 0;
+  border-radius: 10px;
+  background: #c43f6e;
+}
+
+.envelope__letter {
+  top: 10px;
+  left: 14px;
+  right: 14px;
+  height: 118px;
+  z-index: 2;
+  border-radius: 6px;
+  background: var(--paper);
+  transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.envelope__letter::before {
+  content: "♥";
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--rose);
+}
+
+.envelope__letter::after {
+  content: "";
+  position: absolute;
+  top: 40px;
+  left: 18px;
+  right: 18px;
+  height: 40px;
+  background: repeating-linear-gradient(180deg, rgba(150, 110, 125, 0.35) 0 2px, transparent 2px 10px);
+}
+
+.envelope__pocket {
+  inset: 0;
+  z-index: 3;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #ff8db5, #f0658f);
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope__pocket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.12);
+  clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+}
+
+/* Closing: the letter slides down first, then the flap folds back over it. */
+.envelope__flap {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  z-index: 4;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, #ff9fc0, #f2709a);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+  transition: transform 0.45s ease 0.3s, z-index 0s linear 0.3s;
+}
+
+.envelope__seal {
+  top: 58%;
+  left: 50%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8fb1, #b8174d 70%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  color: #ffe3ec;
+  font-size: 15px;
+  line-height: 1;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+/* Opening: the flap folds up, drops behind the letter, then the letter rises. */
+.envelope.is-open .envelope__flap {
+  z-index: 1;
+  transform: rotateX(180deg);
+  transition: transform 0.45s ease, z-index 0s linear 0.2s;
+}
+
+.envelope.is-open .envelope__letter {
+  transform: translateY(-48%);
+  transition-delay: 0.35s;
+}
+
+.envelope.is-open .envelope__seal {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.hint {
+  margin: 18px 0 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.tap-hint {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 2;
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+  transition: opacity 0.8s;
+}
+
+.tap-hint.is-hidden {
+  opacity: 0;
+}
+
+/* ---------- Letter ---------- */
+
+.letter {
+  width: min(92vw, 520px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: var(--ink);
+}
+
+.letter[open] {
+  animation: letter-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.letter::backdrop {
+  background: rgba(4, 5, 20, 0.6);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.letter__paper {
+  position: relative;
+  max-height: 85vh;
+  max-height: 85dvh;
+  overflow-y: auto;
+  padding: 40px clamp(22px, 6vw, 44px) 30px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(255, 182, 206, 0.45), transparent 40%),
+    radial-gradient(circle at 0 100%, rgba(255, 220, 170, 0.4), transparent 45%),
+    var(--paper);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Lives outside the scrolling paper so it stays put while a long letter scrolls. */
+.letter__close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #fbe4ec;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  color: var(--rose);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.letter__greeting {
+  margin: 0 0 14px;
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(1.9rem, 7vw, 2.4rem);
+  font-weight: 700;
+  color: var(--rose);
+}
+
+.letter__body p {
+  margin: 0 0 14px;
+  white-space: pre-line;
+  font-size: clamp(0.98rem, 3.8vw, 1.06rem);
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+.letter__body strong {
+  font-weight: 600;
+  color: var(--rose);
+}
+
+.letter__body .letter__highlight {
+  margin: 22px 0;
+  text-align: center;
+}
+
+/* Stagger the first few paragraphs; the rest are below the fold and follow right after. */
+.letter__body p,
+.letter__signature {
+  animation: fade-up 0.7s ease both;
+  animation-delay: calc(0.35s + min(var(--i, 0), 5) * 0.5s);
+}
+
+.letter__signature {
+  margin: 22px 0 0;
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(1.6rem, 6vw, 2rem);
+  font-weight: 700;
+  text-align: right;
+  color: var(--rose);
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+@keyframes tick {
+  from { opacity: 0.4; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: scale(1.8); }
+  25% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.85); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+
+@keyframes letter-in {
+  from { opacity: 0; transform: translateY(30px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .final-count.pop {
+    animation: none;
+  }
+}
